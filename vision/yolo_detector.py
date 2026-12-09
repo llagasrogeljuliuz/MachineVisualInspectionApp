@@ -1,10 +1,19 @@
 from pathlib import Path
 from threading import Lock
 
-from ultralytics import YOLO
-
 from app_paths import APP_ROOT
 from recipe_manager import recipe_manager
+
+
+def load_ultralytics():
+    try:
+        from ultralytics import YOLO
+        return YOLO
+    except Exception as error:
+        raise RuntimeError(
+            "YOLO is unavailable. Install the Microsoft Visual C++ Redistributable "
+            "and application dependencies, then restart the app."
+        ) from error
 
 
 class YOLODetector:
@@ -30,6 +39,7 @@ class YOLODetector:
                 f"YOLO model not found: {model_path}"
             )
 
+        YOLO = load_ultralytics()
         self.model = YOLO(str(model_path))
         labels = self.model.names.values() if isinstance(
             self.model.names,

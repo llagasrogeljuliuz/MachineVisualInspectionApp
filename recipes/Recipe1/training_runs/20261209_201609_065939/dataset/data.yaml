@@ -1,0 +1,6 @@
+path: C:\Users\RJ\Desktop\MachineVisionApp\MachineVisualInspectionApp\recipes\Recipe1\training_runs\20261209_201609_065939\dataset
+train: images/train
+val: images/val
+names:
+  0: fertile
+  1: infertile

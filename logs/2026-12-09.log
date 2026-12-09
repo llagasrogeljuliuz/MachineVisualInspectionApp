@@ -9,3 +9,111 @@
 [2026-12-09 15:49:26] STATE -> CAMERA_READY
 [2026-12-09 15:49:38] STATE -> IDLE
 [2026-12-09 15:49:46] STATE -> IDLE
+[2026-12-09 19:56:25] ==================================
+[2026-12-09 19:56:25] Rotary Visual Inspection Started
+[2026-12-09 19:56:25] Version 1.0
+[2026-12-09 19:56:25] ==================================
+[2026-12-09 19:56:25] System Initialization
+[2026-12-09 19:56:25] Settings Loaded
+[2026-12-09 19:56:26] Main Window Opened
+[2026-12-09 19:56:26] STATE -> OFFLINE
+[2026-12-09 19:58:08] ==================================
+[2026-12-09 19:58:08] Rotary Visual Inspection Started
+[2026-12-09 19:58:08] Version 1.0
+[2026-12-09 19:58:08] ==================================
+[2026-12-09 19:58:08] System Initialization
+[2026-12-09 19:58:08] Settings Loaded
+[2026-12-09 19:58:09] Main Window Opened
+[2026-12-09 19:58:09] STATE -> OFFLINE
+[2026-12-09 20:02:18] STATE -> IDLE
+[2026-12-09 20:02:39] ==================================
+[2026-12-09 20:02:39] Rotary Visual Inspection Started
+[2026-12-09 20:02:39] Version 1.0
+[2026-12-09 20:02:39] ==================================
+[2026-12-09 20:02:39] System Initialization
+[2026-12-09 20:02:39] Settings Loaded
+[2026-12-09 20:02:40] Main Window Opened
+[2026-12-09 20:02:41] STATE -> CAMERA_READY
+[2026-12-09 20:11:03] STATE -> IDLE
+[2026-12-09 20:11:39] ==================================
+[2026-12-09 20:11:39] Rotary Visual Inspection Started
+[2026-12-09 20:11:39] Version 1.0
+[2026-12-09 20:11:39] ==================================
+[2026-12-09 20:11:39] System Initialization
+[2026-12-09 20:11:39] Settings Loaded
+[2026-12-09 20:11:40] Main Window Opened
+[2026-12-09 20:11:40] STATE -> CAMERA_READY
+[2026-12-09 20:12:14] APPLICATION ERROR
+[2026-12-09 20:12:14] Traceback (most recent call last):
+  File "c:\Users\RJ\Desktop\MachineVisionApp\MachineVisualInspectionApp\ui\master_image_page.py", line 488, in import_pass_image
+    with open(
+         ~~~~^
+            target,
+            ^^^^^^^
+            "wb"
+            ^^^^
+    ) as dst:
+    ^
+FileNotFoundError: [Errno 2] No such file or directory: 'recipes\\Default\\pass\\test infertile egg (1).jpg'
+
+[2026-12-09 21:15:13] STATE -> READY
+[2026-12-09 21:15:17] MANUAL INSPECTION
+[2026-12-09 21:15:17] INSPECTION STARTED
+[2026-12-09 21:15:17] STATE -> INSPECTING
+[2026-12-09 21:15:17] STATE -> PASS
+[2026-12-09 21:15:17] Result=PASS Confidence=89.03% CycleTime=0.176s
+[2026-12-09 21:15:17] INSPECTION COMPLETE -> PASS (0.176s)
+[2026-12-09 21:15:17] STATE -> READY
+[2026-12-09 21:16:19] MANUAL INSPECTION
+[2026-12-09 21:16:19] INSPECTION STARTED
+[2026-12-09 21:16:19] STATE -> INSPECTING
+[2026-12-09 21:16:19] STATE -> NO_PART
+[2026-12-09 21:16:19] Result=NO_PART Confidence=0.00% CycleTime=0.098s
+[2026-12-09 21:16:19] INSPECTION COMPLETE -> NO_PART (0.098s)
+[2026-12-09 21:16:19] STATE -> READY
+[2026-12-09 21:16:23] MANUAL INSPECTION
+[2026-12-09 21:16:23] INSPECTION STARTED
+[2026-12-09 21:16:23] STATE -> INSPECTING
+[2026-12-09 21:16:23] STATE -> NO_PART
+[2026-12-09 21:16:23] Result=NO_PART Confidence=0.00% CycleTime=0.106s
+[2026-12-09 21:16:23] INSPECTION COMPLETE -> NO_PART (0.106s)
+[2026-12-09 21:16:23] STATE -> READY
+[2026-12-09 21:16:38] MANUAL INSPECTION
+[2026-12-09 21:16:38] INSPECTION STARTED
+[2026-12-09 21:16:38] STATE -> INSPECTING
+[2026-12-09 21:16:38] STATE -> PASS
+[2026-12-09 21:16:38] Result=PASS Confidence=87.09% CycleTime=0.111s
+[2026-12-09 21:16:38] INSPECTION COMPLETE -> PASS (0.111s)
+[2026-12-09 21:16:38] STATE -> READY
+[2026-12-09 21:17:12] MANUAL INSPECTION
+[2026-12-09 21:17:12] INSPECTION STARTED
+[2026-12-09 21:17:12] STATE -> INSPECTING
+[2026-12-09 21:17:12] STATE -> NO_PART
+[2026-12-09 21:17:12] Result=NO_PART Confidence=0.00% CycleTime=0.110s
+[2026-12-09 21:17:12] INSPECTION COMPLETE -> NO_PART (0.110s)
+[2026-12-09 21:17:12] STATE -> READY
+[2026-12-09 21:17:31] MANUAL INSPECTION
+[2026-12-09 21:17:31] INSPECTION STARTED
+[2026-12-09 21:17:31] STATE -> INSPECTING
+[2026-12-09 21:17:31] STATE -> FAIL
+[2026-12-09 21:17:31] Result=FAIL Confidence=62.27% CycleTime=0.113s
+[2026-12-09 21:17:31] INSPECTION COMPLETE -> FAIL (0.113s)
+[2026-12-09 21:17:31] STATE -> READY
+[2026-12-09 21:18:28] MANUAL INSPECTION
+[2026-12-09 21:18:28] INSPECTION STARTED
+[2026-12-09 21:18:28] STATE -> INSPECTING
+[2026-12-09 21:18:28] STATE -> FAIL
+[2026-12-09 21:18:28] Result=FAIL Confidence=79.46% CycleTime=0.105s
+[2026-12-09 21:18:28] INSPECTION COMPLETE -> FAIL (0.105s)
+[2026-12-09 21:18:28] STATE -> READY
+[2026-12-09 21:19:24] MANUAL INSPECTION
+[2026-12-09 21:19:24] INSPECTION STARTED
+[2026-12-09 21:19:24] STATE -> INSPECTING
+[2026-12-09 21:19:25] MANUAL INSPECTION
+[2026-12-09 21:19:25] Inspection skipped: previous cycle is still running
+[2026-12-09 21:19:25] STATE -> PASS
+[2026-12-09 21:19:25] Result=PASS Confidence=91.95% CycleTime=0.109s
+[2026-12-09 21:19:25] INSPECTION COMPLETE -> PASS (0.109s)
+[2026-12-09 21:19:25] STATE -> READY
+[2026-12-09 21:19:50] STATE -> IDLE
+[2026-12-09 21:20:04] STATE -> IDLE

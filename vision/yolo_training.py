@@ -9,7 +9,17 @@ from pathlib import Path
 
 import cv2
 import yaml
-from ultralytics import YOLO
+
+
+def load_ultralytics():
+    try:
+        from ultralytics import YOLO
+        return YOLO
+    except Exception as error:
+        raise RuntimeError(
+            "YOLO is unavailable. Install the Microsoft Visual C++ Redistributable "
+            "and application dependencies, then retry training."
+        ) from error
 
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp"}
@@ -196,6 +206,7 @@ def prepare_dataset(recipe_folder, run_folder):
 
 def train_and_validate(recipe_folder, base_model, epochs, image_size):
     recipe_folder = Path(recipe_folder).resolve()
+    YOLO = load_ultralytics()
     run_folder = recipe_folder / "training_runs" / datetime.now().strftime(
         "%Y%m%d_%H%M%S_%f"
     )

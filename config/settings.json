@@ -1,16 +1,16 @@
 {
     "camera": {
         "port": 0,
-        "width": 1280,
-        "height": 720,
-        "brightness": 100,
-        "contrast": 9,
-        "exposure": -1,
-        "auto_exposure": true,
+        "width": 640,
+        "height": 480,
+        "brightness": 43,
+        "contrast": 26,
+        "exposure": -11,
+        "auto_exposure": false,
         "gain": 0,
-        "saturation": 64,
-        "sharpness": 52,
-        "gamma": 37,
+        "saturation": 37,
+        "sharpness": 37,
+        "gamma": 0,
         "focus": 0,
         "zoom": 16,
         "fps": 30
@@ -45,10 +45,10 @@
         "position2": 172
     },
     "roi": {
-        "x": 310,
-        "y": 122,
-        "width": 692,
-        "height": 489
+        "x": 176,
+        "y": 80,
+        "width": 373,
+        "height": 347
     },
     "recipe": {
         "current": "Default"

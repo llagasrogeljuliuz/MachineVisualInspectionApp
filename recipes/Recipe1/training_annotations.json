@@ -1,0 +1,68 @@
+{
+  "images": {
+    "fail/test fertile egg (1).jpg": {
+      "bbox": [
+        367,
+        426,
+        808,
+        994
+      ]
+    },
+    "fail/test fertile egg (10).jpg": {
+      "bbox": [
+        329,
+        340,
+        840,
+        991
+      ]
+    },
+    "fail/test fertile egg (100).jpg": {
+      "bbox": [
+        309,
+        378,
+        869,
+        995
+      ]
+    },
+    "fail/test fertile egg (101).jpg": {
+      "bbox": [
+        376,
+        378,
+        844,
+        1021
+      ]
+    },
+    "fail/test fertile egg (119).jpg": {
+      "bbox": [
+        291,
+        254,
+        827,
+        978
+      ]
+    },
+    "fail/test fertile egg (99).jpg": {
+      "bbox": [
+        364,
+        359,
+        817,
+        1024
+      ]
+    },
+    "fail/test fertile egg (9).jpg": {
+      "bbox": [
+        392,
+        378,
+        837,
+        985
+      ]
+    },
+    "fail/test fertile egg (8).jpg": {
+      "bbox": [
+        376,
+        368,
+        825,
+        984
+      ]
+    }
+  }
+}

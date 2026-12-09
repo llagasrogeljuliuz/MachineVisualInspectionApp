@@ -1,0 +1,16 @@
+{
+    "camera": {
+        "port": 0,
+        "brightness": 50,
+        "contrast": 50,
+        "exposure": -6,
+        "gain": 10
+    },
+    "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 300
+    },
+    "model_path": "C:\\Users\\RJ\\Desktop\\MachineVisionApp\\MachineVisualInspectionApp\\recipes\\Recipe1\\training_runs\\20261209_201609_065939\\training\\best\\weights\\best.pt"
+}
