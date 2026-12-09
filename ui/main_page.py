@@ -3,7 +3,6 @@
 from PySide6.QtWidgets import (
     QWidget,
     QLabel,
-    QPushButton,
     QTextEdit,
     QVBoxLayout,
     QHBoxLayout,
@@ -23,6 +22,7 @@ from PySide6.QtCore import (
 )
 
 from vision.roi_manager import ROISelector
+from ui.animated_button import AnimatedButton as QPushButton
 
 
 class MainPage(QWidget):
@@ -57,19 +57,17 @@ class MainPage(QWidget):
 
         camera_layout.setContentsMargins(8, 8, 8, 8)
 
-        camera_layout.setAlignment(Qt.AlignCenter)
-
         self.video_label = ROISelector()
 
         self.video_label.setText("Waiting for camera...")
 
-        self.video_label.setMinimumSize(640, 480)
+        self.video_label.setMinimumSize(320, 240)
 
         self.video_label.setAlignment(Qt.AlignCenter)
 
         self.video_label.setSizePolicy(
-            QSizePolicy.Ignored,
-            QSizePolicy.Ignored
+            QSizePolicy.Expanding,
+            QSizePolicy.Expanding
         )
 
         self.video_label.setScaledContents(
@@ -87,8 +85,7 @@ class MainPage(QWidget):
 
         camera_layout.addWidget(
             self.video_label,
-            1,
-            Qt.AlignCenter
+            1
         )
 
         camera_group.setLayout(

@@ -117,3 +117,42 @@ FileNotFoundError: [Errno 2] No such file or directory: 'recipes\\Default\\pass\
 [2026-12-09 21:19:25] STATE -> READY
 [2026-12-09 21:19:50] STATE -> IDLE
 [2026-12-09 21:20:04] STATE -> IDLE
+[2026-12-09 22:04:37] ==================================
+[2026-12-09 22:04:37] Rotary Visual Inspection Started
+[2026-12-09 22:04:37] Version 1.0
+[2026-12-09 22:04:37] ==================================
+[2026-12-09 22:04:37] System Initialization
+[2026-12-09 22:04:37] Settings Loaded
+[2026-12-09 22:04:37] Main Window Opened
+[2026-12-09 22:04:38] STATE -> CAMERA_READY
+[2026-12-09 22:06:00] STATE -> IDLE
+[2026-12-09 22:08:04] STATE -> IDLE
+[2026-12-09 22:13:19] ==================================
+[2026-12-09 22:13:19] Rotary Visual Inspection Started
+[2026-12-09 22:13:19] Version 1.0
+[2026-12-09 22:13:19] ==================================
+[2026-12-09 22:13:19] System Initialization
+[2026-12-09 22:13:19] Settings Loaded
+[2026-12-09 22:13:20] Main Window Opened
+[2026-12-09 22:13:21] STATE -> CAMERA_READY
+[2026-12-09 22:13:41] STATISTICS RESET
+[2026-12-09 22:14:00] STATISTICS RESET
+[2026-12-09 22:28:54] STATE -> IDLE
+[2026-12-09 22:28:56] ==================================
+[2026-12-09 22:28:56] Rotary Visual Inspection Started
+[2026-12-09 22:28:56] Version 1.0
+[2026-12-09 22:28:56] ==================================
+[2026-12-09 22:28:56] System Initialization
+[2026-12-09 22:28:56] Settings Loaded
+[2026-12-09 22:28:57] Main Window Opened
+[2026-12-09 22:28:57] STATE -> CAMERA_READY
+[2026-12-09 22:29:36] STATISTICS RESET
+[2026-12-09 22:30:44] STATE -> READY
+[2026-12-09 22:30:46] MANUAL INSPECTION
+[2026-12-09 22:30:46] INSPECTION STARTED
+[2026-12-09 22:30:46] STATE -> INSPECTING
+[2026-12-09 22:30:52] STATE -> NO_PART
+[2026-12-09 22:30:52] Result=NO_PART Confidence=0.00% CycleTime=5.958s
+[2026-12-09 22:30:52] INSPECTION COMPLETE -> NO_PART (5.958s)
+[2026-12-09 22:30:52] STATE -> READY
+[2026-12-09 22:31:16] STATE -> IDLE

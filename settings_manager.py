@@ -73,6 +73,8 @@ class SettingsManager:
 
             "min_confidence": 60,
 
+            "theme": "light",
+
             "recipe": {
                 "current": "Default"
             }

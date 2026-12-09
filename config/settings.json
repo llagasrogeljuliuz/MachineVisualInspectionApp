@@ -6,7 +6,7 @@
         "brightness": 43,
         "contrast": 26,
         "exposure": -11,
-        "auto_exposure": false,
+        "auto_exposure": true,
         "gain": 0,
         "saturation": 37,
         "sharpness": 37,
@@ -45,12 +45,13 @@
         "position2": 172
     },
     "roi": {
-        "x": 176,
-        "y": 80,
-        "width": 373,
-        "height": 347
+        "x": 99,
+        "y": 92,
+        "width": 472,
+        "height": 285
     },
     "recipe": {
         "current": "Default"
-    }
+    },
+    "theme": "dark"
 }

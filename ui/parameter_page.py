@@ -14,7 +14,6 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QFormLayout,
     QTabWidget,
-    QPushButton,
     QComboBox,
     QSlider,
     QCheckBox,
@@ -24,12 +23,14 @@ from PySide6.QtWidgets import (
     QTextEdit,
     QGroupBox,
     QGridLayout,
-    QMessageBox
+    QMessageBox,
+    QScrollArea
 )
 
 from PySide6.QtCore import Qt
 
 from settings_manager import settings_manager
+from ui.animated_button import AnimatedButton as QPushButton
 
 
 class ParameterPage(QWidget):
@@ -88,8 +89,12 @@ class ParameterPage(QWidget):
             "Serial"
         )
 
+        motor_scroll_area = QScrollArea()
+        motor_scroll_area.setWidgetResizable(True)
+        motor_scroll_area.setWidget(self.create_motor_tab())
+
         self.tabs.addTab(
-            self.create_motor_tab(),
+            motor_scroll_area,
             "Motors"
         )
 
@@ -111,19 +116,14 @@ class ParameterPage(QWidget):
 
         self.cmb_camera_port = QComboBox()
 
-        self.cmb_camera_port.clear()
+        self.refresh_camera_ports()
 
-        for i in range(10):
-            cap = cv2.VideoCapture(
-                i,
-                cv2.CAP_DSHOW
-            )
-            if cap.isOpened():
-                self.cmb_camera_port.addItem(
-                    f"Camera {i}",
-                    i
-            )
-            cap.release()
+        camera_port_layout = QHBoxLayout()
+        camera_port_layout.setContentsMargins(0, 0, 0, 0)
+        camera_port_layout.addWidget(self.cmb_camera_port)
+
+        self.btn_refresh_camera_ports = QPushButton("Refresh")
+        camera_port_layout.addWidget(self.btn_refresh_camera_ports)
 
         self.sl_brightness = self._slider()
         self.sl_contrast = self._slider()
@@ -155,7 +155,7 @@ class ParameterPage(QWidget):
 
         form.addRow(
             "Camera Port",
-            self.cmb_camera_port
+            camera_port_layout
         )
 
         form.addRow(
@@ -222,7 +222,44 @@ class ParameterPage(QWidget):
             self.btn_apply_camera
         )
 
+        self.btn_refresh_camera_ports.clicked.connect(
+            self.refresh_camera_ports
+        )
+
         return widget
+
+    def refresh_camera_ports(self):
+
+        selected_port = self.cmb_camera_port.currentData()
+        if selected_port is None:
+            selected_port = self.settings.get("camera", {}).get("port")
+
+        available_ports = []
+        for port in range(10):
+            cap = cv2.VideoCapture(port, cv2.CAP_DSHOW)
+            try:
+                if cap.isOpened():
+                    available_ports.append(port)
+            finally:
+                cap.release()
+
+        if selected_port is not None and selected_port not in available_ports:
+            available_ports.append(selected_port)
+            available_ports.sort()
+
+        signals_were_blocked = self.cmb_camera_port.blockSignals(True)
+        try:
+            self.cmb_camera_port.clear()
+            for port in available_ports:
+                self.cmb_camera_port.addItem(f"Camera {port}", port)
+
+            selected_index = self.cmb_camera_port.findData(selected_port)
+            if selected_index < 0 and self.cmb_camera_port.count():
+                selected_index = 0
+            if selected_index >= 0:
+                self.cmb_camera_port.setCurrentIndex(selected_index)
+        finally:
+            self.cmb_camera_port.blockSignals(signals_were_blocked)
 
     # --------------------------------------------------
     # SERIAL TAB
@@ -353,6 +390,7 @@ class ParameterPage(QWidget):
         layout = QVBoxLayout(widget)
 
         self.servo_controls = {}
+        servo_layout = QGridLayout()
 
         for servo in range(1, 5):
 
@@ -414,7 +452,11 @@ class ParameterPage(QWidget):
 
             group.setLayout(grid)
 
-            layout.addWidget(group)
+            servo_layout.addWidget(
+                group,
+                (servo - 1) // 2,
+                (servo - 1) % 2
+            )
 
             self.servo_controls[
                 f"servo{servo}"
@@ -425,6 +467,8 @@ class ParameterPage(QWidget):
                 "btn1": btn1,
                 "btn2": btn2
             }
+
+        layout.addLayout(servo_layout)
 
         # ---------------------------------
 

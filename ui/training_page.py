@@ -16,7 +16,6 @@ from PySide6.QtWidgets import (
     QListWidgetItem,
     QMessageBox,
     QPlainTextEdit,
-    QPushButton,
     QSpinBox,
     QVBoxLayout,
     QWidget
@@ -32,6 +31,7 @@ from vision.yolo_training import (
     save_image_annotation
 )
 from ui.bbox_editor import BoundingBoxEditor
+from ui.animated_button import AnimatedButton as QPushButton
 
 
 class TrainingPage(QWidget):
@@ -98,7 +98,7 @@ class TrainingPage(QWidget):
 
         editor_layout = QVBoxLayout()
         self.editor = BoundingBoxEditor()
-        self.editor.setMinimumHeight(340)
+        self.editor.setMinimumHeight(300)
         editor_layout.addWidget(self.editor, 1)
         editor_actions = QHBoxLayout()
         self.btn_detect_box = QPushButton("Detect Box")

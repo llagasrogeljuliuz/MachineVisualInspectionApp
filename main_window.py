@@ -1,12 +1,18 @@
 # main_window.py
 
 import cv2
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import QEvent, QTimer
+from PySide6.QtGui import QColor, QPalette
+from PySide6.QtWidgets import QApplication
 
 from PySide6.QtWidgets import (
     QMainWindow,
     QTabWidget,
-    QMessageBox
+    QMessageBox,
+    QWidget,
+    QVBoxLayout,
+    QHBoxLayout,
+    QScrollArea
 )
 
 from camera.camera_manager import (
@@ -48,6 +54,7 @@ from ui.training_page import (
 from settings_manager import (
     settings_manager
 )
+from ui.animated_button import AnimatedButton as QPushButton
 
 
 class MainWindow(QMainWindow):
@@ -68,10 +75,15 @@ class MainWindow(QMainWindow):
         self.current_frame = None
 
         self.settings = settings_manager.load()
+        self.current_theme = self.settings.get("theme", "light")
+        if self.current_theme not in ("light", "dark"):
+            self.current_theme = "light"
 
         self.initialize_managers()
 
         self.create_ui()
+
+        self.apply_theme()
 
         self.connect_signals()
 
@@ -166,6 +178,9 @@ class MainWindow(QMainWindow):
         self.test_image_page = TestImagePage()
 
         self.training_page = TrainingPage()
+        training_scroll_area = QScrollArea()
+        training_scroll_area.setWidgetResizable(True)
+        training_scroll_area.setWidget(self.training_page)
 
         self.master_page.cmb_recipe.currentTextChanged.connect(
             self.inspection_engine.set_recipe
@@ -202,13 +217,129 @@ class MainWindow(QMainWindow):
         )
 
         self.tabs.addTab(
-            self.training_page,
+            training_scroll_area,
             "Model Training"
         )
 
-        self.setCentralWidget(
-            self.tabs
+        central_widget = QWidget()
+        central_layout = QVBoxLayout(central_widget)
+        theme_layout = QHBoxLayout()
+        theme_layout.addStretch()
+
+        self.btn_theme = QPushButton()
+        self.btn_theme.clicked.connect(self.toggle_theme)
+        theme_layout.addWidget(self.btn_theme)
+
+        central_layout.addLayout(theme_layout)
+        central_layout.addWidget(self.tabs)
+        self.setCentralWidget(central_widget)
+
+    def apply_theme(self):
+
+        app = QApplication.instance()
+        dark = self.current_theme == "dark"
+
+        colors = {
+            "window": "#1f2937" if dark else "#f3f4f6",
+            "window_text": "#f3f4f6" if dark else "#111827",
+            "base": "#111827" if dark else "#ffffff",
+            "alternate_base": "#273244" if dark else "#e9edf2",
+            "button": "#374151" if dark else "#e5e7eb",
+            "button_text": "#f9fafb" if dark else "#111827",
+            "button_hover": "#4b5563" if dark else "#d1d5db",
+            "button_pressed": "#1f2937" if dark else "#cbd5e1",
+            "highlight": "#3b82f6" if dark else "#2563eb",
+            "highlighted_text": "#ffffff",
+            "border": "#4b5563" if dark else "#cbd5e1",
+            "tab": "#374151" if dark else "#e5e7eb",
+            "selected_tab": "#1f2937" if dark else "#ffffff"
+        }
+
+        palette = QPalette()
+        palette.setColor(QPalette.Window, QColor(colors["window"]))
+        palette.setColor(QPalette.WindowText, QColor(colors["window_text"]))
+        palette.setColor(QPalette.Base, QColor(colors["base"]))
+        palette.setColor(QPalette.AlternateBase, QColor(colors["alternate_base"]))
+        palette.setColor(QPalette.ToolTipBase, QColor(colors["window_text"]))
+        palette.setColor(QPalette.ToolTipText, QColor(colors["window"]))
+        palette.setColor(QPalette.Text, QColor(colors["window_text"]))
+        palette.setColor(QPalette.Button, QColor(colors["button"]))
+        palette.setColor(QPalette.ButtonText, QColor(colors["button_text"]))
+        palette.setColor(QPalette.Highlight, QColor(colors["highlight"]))
+        palette.setColor(
+            QPalette.HighlightedText,
+            QColor(colors["highlighted_text"])
         )
+        app.setPalette(palette)
+        app.setStyleSheet(
+            f"""
+            QGroupBox {{
+                border: 1px solid {colors["border"]};
+                border-radius: 4px;
+                margin-top: 8px;
+                padding-top: 8px;
+            }}
+            QGroupBox::title {{
+                subcontrol-origin: margin;
+                left: 8px;
+                padding: 0 3px;
+            }}
+            QTabWidget::pane {{
+                border: 1px solid {colors["border"]};
+            }}
+            QTabBar::tab {{
+                background-color: {colors["tab"]};
+                padding: 7px 12px;
+                border: 1px solid {colors["border"]};
+            }}
+            QTabBar::tab:selected {{
+                background-color: {colors["selected_tab"]};
+            }}
+            QPushButton {{
+                background-color: {colors["button"]};
+                color: {colors["button_text"]};
+                border: 1px solid {colors["border"]};
+                border-radius: 4px;
+                padding: 6px 10px;
+            }}
+            QPushButton:hover {{
+                background-color: {colors["button_hover"]};
+            }}
+            QPushButton:pressed {{
+                background-color: {colors["button_pressed"]};
+            }}
+            QPushButton:disabled {{
+                color: {colors["border"]};
+            }}
+            QLineEdit, QComboBox, QSpinBox, QTextEdit, QPlainTextEdit {{
+                background-color: {colors["base"]};
+                color: {colors["window_text"]};
+                border: 1px solid {colors["border"]};
+                border-radius: 3px;
+                padding: 3px;
+            }}
+            QComboBox QAbstractItemView {{
+                background-color: {colors["base"]};
+                color: {colors["window_text"]};
+                selection-background-color: {colors["highlight"]};
+                selection-color: {colors["highlighted_text"]};
+            }}
+            """
+        )
+        self.btn_theme.setText(
+            "Switch to Light Mode" if dark else "Switch to Dark Mode"
+        )
+
+    def toggle_theme(self):
+
+        self.current_theme = (
+            "light" if self.current_theme == "dark" else "dark"
+        )
+        self.apply_theme()
+
+        self.settings = settings_manager.load()
+        self.settings["theme"] = self.current_theme
+        settings_manager.save(self.settings)
 
     def set_trained_recipe_model(self, recipe_name, model_path):
 
@@ -590,6 +721,16 @@ class MainWindow(QMainWindow):
         self.main_page.add_log(
             "Serial Disconnected"
         )
+
+    def changeEvent(self, event):
+
+        super().changeEvent(event)
+
+        if (
+            event.type() == QEvent.WindowStateChange
+            and not self.isFullScreen()
+        ):
+            QTimer.singleShot(0, self.showFullScreen)
 
     # ------------------------------------------------
     # Send Debug Command

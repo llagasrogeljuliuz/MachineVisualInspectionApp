@@ -9,10 +9,10 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QMessageBox,
-    QPushButton,
     QVBoxLayout,
     QWidget
 )
+from ui.animated_button import AnimatedButton as QPushButton
 
 
 class TestImagePage(QWidget):
@@ -48,7 +48,7 @@ class TestImagePage(QWidget):
 
         self.lbl_image = QLabel("Upload an image to test detection")
         self.lbl_image.setAlignment(Qt.AlignCenter)
-        self.lbl_image.setMinimumSize(640, 480)
+        self.lbl_image.setMinimumSize(320, 240)
         self.lbl_image.setStyleSheet(
             "background-color: black; color: white; border: 1px solid gray;"
         )

@@ -210,7 +210,7 @@ def main():
 
     window = MainWindow()
 
-    window.show()
+    window.showFullScreen()
 
     Logger.write(
         "Main Window Opened"

@@ -7,7 +7,6 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
     QLabel,
-    QPushButton,
     QListWidget,
     QListWidgetItem,
     QFileDialog,
@@ -34,6 +33,7 @@ from recipe_manager import (
 from vision.master_image_manager import (
     master_image_manager
 )
+from ui.animated_button import AnimatedButton as QPushButton
 
 
 class MasterImagePage(QWidget):
